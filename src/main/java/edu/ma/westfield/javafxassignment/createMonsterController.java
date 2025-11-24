@@ -1,5 +1,6 @@
 package edu.ma.westfield.javafxassignment;
 
+import edu.ma.westfield.javafxassignment.monsterdata.HorrorCharacter;
 import edu.ma.westfield.javafxassignment.monsterdata.Vampire;
 import edu.ma.westfield.javafxassignment.monsterdata.Werewolf;
 import edu.ma.westfield.javafxassignment.monsterdata.Zombie;
@@ -28,32 +29,55 @@ public class createMonsterController
 
     @FXML private DatePicker dteRebirthDate;
 
+
     @FXML
-    public void onCreateButtonClick() throws IOException
+    public void initialize()
     {
+        HorrorCharacter m = AppState.getInstance().monsterBeingEdited;
+        if (m != null) fillFieldsFrom(m);
+    }
+
+    private void fillFieldsFrom (HorrorCharacter m)
+    {
+        txtName.setText(m.getName());
+        txtHP.setText(String.valueOf(m.getHealth()));
+        dteRebirthDate.setValue(m.getDateOfRebirth());
+    }
+
+    @FXML
+    public void onCreateButtonClick() throws IOException {
+
         Toggle monsterSubtype = type.getSelectedToggle();
         String mName = txtName.getText();
         int mHP = Integer.parseInt(txtHP.getText());
         LocalDate mDate = dteRebirthDate.getValue();
 
-        if(monsterSubtype == rdoVampire)
-        {
-            Vampire v = new Vampire(mName, mHP, mDate);
-            AppState.getInstance().getMonsters().add(v);
-        }
+        HorrorCharacter editing = AppState.getInstance().monsterBeingEdited;
 
-        if(monsterSubtype == rdoWerewolf)
+        if (editing != null)
         {
-            Werewolf w = new Werewolf(mName, mHP, mDate);
-            AppState.getInstance().getMonsters().add(w);
+            editing.setName(mName);
+            editing.setHealth(mHP);
+            editing.setDateOfRebirth(mDate);
+            AppState.getInstance().monsterBeingEdited = null;
         }
-
-        if(monsterSubtype == rdoZombie)
+        else
         {
-            Zombie z = new Zombie(mName, mHP, mDate);
-            AppState.getInstance().getMonsters().add(z);
-        }
+            if (monsterSubtype == rdoVampire) {
+                Vampire v = new Vampire(mName, mHP, mDate);
+                AppState.getInstance().getMonsters().add(v);
+            }
 
-        App.setRoot("readUpdateDeleteView");
+            if (monsterSubtype == rdoWerewolf) {
+                Werewolf w = new Werewolf(mName, mHP, mDate);
+                AppState.getInstance().getMonsters().add(w);
+            }
+
+            if (monsterSubtype == rdoZombie) {
+                Zombie z = new Zombie(mName, mHP, mDate);
+                AppState.getInstance().getMonsters().add(z);
+            }
+        }
+            App.setRoot("readUpdateDeleteView");
     }
 }

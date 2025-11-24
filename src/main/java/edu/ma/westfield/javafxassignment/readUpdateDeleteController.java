@@ -10,6 +10,8 @@ import java.io.IOException;
 
 public class readUpdateDeleteController
 {
+    @FXML
+    public Button btnUpdate;
 
     @FXML
     private Button btnCreate;
@@ -30,6 +32,14 @@ public class readUpdateDeleteController
     public void initialize()
     {
         lstMonsters.setItems(AppState.getInstance().getMonsters());
+
+        btnUpdate.disableProperty().bind(
+                lstMonsters.getSelectionModel().selectedItemProperty().isNull()
+        );
+
+        btnDelete.disableProperty().bind(
+                lstMonsters.getSelectionModel().selectedItemProperty().isNull()
+        );
     }
 
     @FXML
@@ -42,6 +52,13 @@ public class readUpdateDeleteController
         {
             lstMonsters.getItems().remove(hc);
         }
+    }
+
+    @FXML
+    public void onEditClick() throws IOException
+    {
+        AppState.getInstance().monsterBeingEdited = lstMonsters.getSelectionModel().getSelectedItem();
+        App.setRoot("createMonsterView");
     }
 
 }
