@@ -6,7 +6,25 @@ import javafx.collections.ObservableList;
 
 public class AppState
 {
-    public ObservableList<String> monsters =  FXCollections.observableArrayList();
+    private static AppState instance;
+    public HorrorCharacter monsterBeingEdited;
+
+    private AppState() {}
+
+    public static AppState getInstance() {
+        if (instance == null) {
+            instance = new AppState();
+        }
+        return instance;
+    }
+
+    private ObservableList<HorrorCharacter> monsters =  FXCollections.observableArrayList();
+
+    public ObservableList<HorrorCharacter> getMonsters()
+    {
+
+        return monsters;
+    }
 
 
 }

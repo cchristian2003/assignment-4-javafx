@@ -1,5 +1,7 @@
 package edu.ma.westfield.javafxassignment.monsterdata;
 
+import java.time.LocalDate;
+
 /**
  * The Vampire class extends HorrorCharacter and implements Transformable.
  * Vampires can attack, flee and transform into an enhanced form which doubles their health
@@ -19,12 +21,12 @@ public class Vampire extends HorrorCharacter implements Transformable
      * @param name   the name of the vampire
      * @param health the health value of the vampire
      */
-    public Vampire(String name, int health)
+    public Vampire(String name, int health, LocalDate dateOfRebirth)
     {
         super(name, health, new Vulnerability[]{
             Vulnerability.GARLIC,
             Vulnerability.SUNLIGHT
-    });
+    }, dateOfRebirth);
     }
 
     /**

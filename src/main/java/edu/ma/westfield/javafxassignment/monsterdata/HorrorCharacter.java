@@ -1,5 +1,7 @@
 package edu.ma.westfield.javafxassignment.monsterdata;
 
+import java.time.LocalDate;
+
 /**
  * The HorrorCharacter class is an abstract class that provides attributes (name, health, vulnerabilities)
  * and common methods/actions (attack, flee) that following "monsters" can perform.
@@ -10,6 +12,7 @@ public abstract class HorrorCharacter
     private String name;
     private int health;
     private Vulnerability[] vulnerabilities;
+    private LocalDate dateOfRebirth;
 
     /**
      * Constructs a new HorrorCharacter
@@ -18,11 +21,12 @@ public abstract class HorrorCharacter
      * @param vulnerabilities   the array of vulnerabilities that affect this monster
      */
 
-    public HorrorCharacter(String name, int health, Vulnerability[] vulnerabilities)
+    public HorrorCharacter(String name, int health, Vulnerability[] vulnerabilities, LocalDate dateOfRebirth)
     {
         this.name = name;
         this.health = health;
         this.vulnerabilities = vulnerabilities;
+        this.dateOfRebirth = dateOfRebirth;
     }
 
     /**
@@ -95,6 +99,14 @@ public abstract class HorrorCharacter
     @Override
     public String toString()
     {
-        return ("Hi, I'm " + getName() + " I have " + getHealth() + " HP!");
+        return (getName() + " (" + getClass().getSimpleName() + ") "+"   | HP: " + getHealth() + "   | Date of Rebirth: " + getDateOfRebirth());
+    }
+
+    public LocalDate getDateOfRebirth() {
+        return dateOfRebirth;
+    }
+
+    public void setDateOfRebirth(LocalDate dateOfRebirth) {
+        this.dateOfRebirth = dateOfRebirth;
     }
 }

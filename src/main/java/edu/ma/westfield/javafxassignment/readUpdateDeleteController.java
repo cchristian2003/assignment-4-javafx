@@ -1,9 +1,12 @@
 package edu.ma.westfield.javafxassignment;
 
 import edu.ma.westfield.javafxassignment.monsterdata.HorrorCharacter;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+
+import java.io.IOException;
 
 public class readUpdateDeleteController
 {
@@ -16,6 +19,30 @@ public class readUpdateDeleteController
 
     @FXML
     private ListView<HorrorCharacter> lstMonsters;
+
+    @FXML
+    public void onCreateMonsterClick() throws IOException
+    {
+        App.setRoot("createMonsterView");
+    }
+
+    @FXML
+    public void initialize()
+    {
+        lstMonsters.setItems(AppState.getInstance().getMonsters());
+    }
+
+    @FXML
+    public void onDeleteClick()
+    {
+        ObservableList<HorrorCharacter> allMonsters = lstMonsters.getItems();
+        ObservableList<HorrorCharacter> selectedRows = lstMonsters.getSelectionModel().getSelectedItems();
+
+        for(HorrorCharacter hc : selectedRows)
+        {
+            lstMonsters.getItems().remove(hc);
+        }
+    }
 
 }
 

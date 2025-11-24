@@ -1,5 +1,7 @@
 package edu.ma.westfield.javafxassignment.monsterdata;
 
+import java.time.LocalDate;
+
 /**
  * The Werewolf class extends HorrorCharacter and implements Transformable.
  * Werewolves can attack, flee and transform into an enhanced form which doubles their health
@@ -19,12 +21,12 @@ public class Werewolf extends HorrorCharacter implements Transformable
      * @param name   the name of the werewolf
      * @param health the health value of the werewolf
      */
-    public Werewolf(String name, int health)
+    public Werewolf(String name, int health, LocalDate dateOfRebirth)
     {
         super(name, health, new Vulnerability[]{
             Vulnerability.SILVER,
             Vulnerability.WOLFSBANE
-    });
+    }, dateOfRebirth);
     }
 
     /**
